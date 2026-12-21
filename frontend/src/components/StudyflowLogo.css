@@ -1,0 +1,12 @@
+/* Frame the wordmark inside the original artwork's white margins. */
+.studyflow-logo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4.12;
+  object-fit: cover;
+  object-position: center 50.6%;
+}
+
+@media (max-width: 700px) {
+  .sidebar .studyflow-logo { aspect-ratio: 1; }
+}

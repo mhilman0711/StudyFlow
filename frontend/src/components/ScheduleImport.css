@@ -1,0 +1,70 @@
+.app-shell .schedule-import{padding:24px;margin:0 0 24px;border:1px solid #e9def4;background:linear-gradient(135deg,#fff,#fcf8ff);box-shadow:none}
+.schedule-import-heading{display:flex;align-items:flex-start;gap:20px;justify-content:space-between}
+.schedule-import-heading h2{font:800 20px/1.4 Manrope;margin:0 0 9px;color:#554067}
+.schedule-import-heading p,.schedule-import p{font-size:14px;line-height:1.8;color:#85708f;margin:0 0 15px}
+.import-badge{flex-shrink:0;display:inline-flex;padding:6px 10px;border-radius:7px;background:#efe4fc;color:#9163b6;font-size:12px;font-weight:700}
+.import-controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 12px}
+.schedule-import .pdf-upload{display:inline-flex;align-items:center;justify-content:center;position:relative;font-size:15px;min-height:44px;padding:11px 17px;cursor:pointer}
+.pdf-upload input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.pdf-upload:focus-within{outline:3px solid #bda2db;outline-offset:4px}
+.pdf-upload.disabled{opacity:.55;cursor:wait}
+.ocr-option,.import-check{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.7;color:#766083}
+.schedule-import input[type=checkbox]{width:17px;height:17px;flex-shrink:0;accent-color:#9464bd}
+.import-controls>span{font-size:13px;color:#9b87a6}
+.schedule-import .import-privacy{font-size:13px;color:#9a87a6;margin-bottom:0}
+.import-progress{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#f3ecfc;border-radius:8px;padding:13px 16px;margin-top:18px;color:#8d66aa;font-size:14px;line-height:1.6}
+.schedule-import .secondary,.schedule-import button.primary{font-size:14px;line-height:1.5;min-height:42px}
+.schedule-import .auth-message{margin-top:18px;font-size:14px}
+.schedule-import .import-notice{background:#f4edf9;border:1px solid #e6d6f0;padding:13px 15px;margin:18px 0 0;border-radius:8px;font-size:14px;line-height:1.7;color:#8b659e}
+.import-review{padding-top:24px;margin-top:24px;border-top:1px solid #eee4f5}
+.import-review h3,.saved-classes h3{font-size:17px;line-height:1.6;color:#6b4e7d;margin:0 0 12px}
+.import-review h3 small{font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.import-review details{background:white;border:1px solid #eee5f6;border-radius:9px;padding:14px;margin:18px 0}
+.import-review summary{font-size:14px;font-weight:600;color:#946bb2;cursor:pointer;line-height:1.7}
+.import-review details>label{margin-top:15px}
+.import-review details>p{font-size:13px;margin:14px 0 0}
+.import-review label:not(.import-check){display:grid;gap:7px;color:#8a7199;font-size:13px;line-height:1.6}
+.import-review input:not([type=checkbox]),.import-review select,.import-review textarea{width:100%;min-width:0;font-family:inherit;font-size:15px;line-height:1.6;min-height:44px;padding:10px;border:1px solid #e8dcf0;border-radius:7px;color:#66516f;background:#fff;outline:none}
+.import-review textarea{resize:vertical;margin-bottom:12px;font-size:14px}
+.import-review input:focus,.import-review select:focus,.import-review textarea:focus{border-color:#b18acf;box-shadow:0 0 0 3px #b18acf14}
+.import-list-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:22px 0 12px;flex-wrap:wrap}
+.import-list-heading h4{font-size:16px;color:#765489;margin:0}
+.import-draft-row{background:#fff;border:1px solid #eee4f5;border-radius:9px;padding:16px;margin-bottom:13px}
+.import-draft-row>.import-check{margin-bottom:15px;color:#826091;font-weight:600}
+.import-fields{display:grid;grid-template-columns:minmax(160px,2fr) minmax(90px,1fr) minmax(110px,1fr) minmax(100px,1fr) minmax(100px,1fr);gap:12px}
+.import-review>.import-check{margin-top:20px}
+.import-review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+.schedule-import .import-save{font-size:15px;min-height:45px;padding:12px 17px}
+.schedule-import .import-discard{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff0f5;border:1px solid #edc4d5;border-radius:7px;color:#a83f6b;font-size:15px;font-weight:600;line-height:1.5;min-height:45px;padding:12px 17px;transition:background .18s,border-color .18s}
+.import-discard svg{width:18px;height:18px;flex-shrink:0}
+.schedule-import .import-discard:hover{background:#fbdce8;border-color:#dca0b9}
+.schedule-import .import-discard:focus-visible{outline:3px solid #c3a5df;outline-offset:3px}
+.saved-classes{border-top:1px solid #eee4f5;margin-top:24px;padding-top:20px}
+.saved-classes-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.saved-classes-heading h3{margin:0}
+.class-period-info{position:relative;flex-shrink:0}
+.class-period-info summary{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #d9c5ef;border-radius:50%;background:transparent;color:#7951a5;font:600 12px/1 Georgia,serif;cursor:pointer;list-style:none}
+.class-period-info summary::-webkit-details-marker{display:none}
+.class-period-info summary:hover,.class-period-info[open] summary{background:#e8d8f8;border-color:#ac85cd}
+.class-period-info summary:focus-visible{outline:3px solid #c3a5df;outline-offset:3px}
+.schedule-import .class-period-info p{position:absolute;z-index:10;top:calc(100% + 9px);right:0;width:min(300px,70vw);box-sizing:border-box;padding:13px 16px;margin:0;border:1px solid #e4d4f1;border-radius:12px;background:#fff;color:#614875;box-shadow:0 8px 24px #53337620;font-size:15px;line-height:1.7}
+.saved-class{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0;border-top:1px solid #f0e7f6}
+.saved-class>span{display:grid;gap:6px;min-width:0}
+.saved-class strong{font-size:15px;line-height:1.5;color:#7a588f;overflow-wrap:anywhere}
+.saved-class small{font-size:14px;line-height:1.7;color:#9b83a7}
+.schedule-import .saved-classes>p{font-size:13px}
+@media(max-width:1200px){.import-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.import-fields>label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.app-shell .schedule-import{padding:18px}.schedule-import-heading{flex-direction:column;gap:10px}.import-fields{grid-template-columns:1fr}.import-controls{align-items:flex-start;flex-direction:column;gap:13px}.saved-class{align-items:flex-start}.import-review input:not([type=checkbox]),.import-review select,.import-review textarea{font-size:16px}.import-progress{align-items:flex-start;flex-direction:column}.import-review h3 small{display:block}}
+
+.class-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.saved-classes form .class-actions{margin-top:18px}.saved-classes .import-fields label{display:grid;gap:7px;font-size:14px;color:#8a7199}.saved-classes .import-fields input,.saved-classes .import-fields select{font:inherit;font-size:16px;padding:10px;border:1px solid #e8dcf0;border-radius:7px;width:100%;min-width:0}.saved-class a{font-size:14px;color:#7e58a0;line-height:1.7;text-decoration:none}.saved-class .class-calendar-error{color:#b0547a}@media(max-width:600px){.saved-class{flex-wrap:wrap}.saved-class .class-actions{width:100%}}
+
+/* Clear update and delete actions for imported classes. */
+.app-shell .saved-class .class-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 16px;border:1px solid transparent;border-radius:10px;font:600 14px/1.5 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:background .18s,box-shadow .18s,transform .18s}
+.app-shell .saved-class .class-action svg{width:17px;height:17px;flex-shrink:0}
+.app-shell .saved-class .class-update{background:linear-gradient(120deg,#7951b0,#9567c1);border-color:#845ab7;color:#fff;box-shadow:0 4px 10px #7951b020}
+.app-shell .saved-class .class-update:hover{background:linear-gradient(120deg,#69439c,#8255ae);box-shadow:0 6px 15px #7951b030;transform:translateY(-1px)}
+.app-shell .saved-class .class-delete{background:#fff0f5;border-color:#f0d1de;color:#a83f6b}
+.app-shell .saved-class .class-delete:hover:not(:disabled){background:#fbe0eb;border-color:#e7b1c7;transform:translateY(-1px)}
+.app-shell .saved-class .class-action:active:not(:disabled){transform:translateY(0)}
+.app-shell .saved-class .class-action:disabled{opacity:.55;cursor:wait;box-shadow:none}
+.app-shell .saved-class .class-action:focus-visible{outline:3px solid #c3a5df;outline-offset:3px}
