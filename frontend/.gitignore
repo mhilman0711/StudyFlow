@@ -3,3 +3,4 @@ dist
 public/ocr/
 .env.local
 .env.*.local
+.env
