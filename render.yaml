@@ -1,0 +1,24 @@
+services:
+  - type: web
+    runtime: static
+    name: studyflow
+    repo: https://github.com/mhilman0711/StudyFlow
+    branch: master
+    rootDir: frontend
+    buildCommand: pnpm install --frozen-lockfile && pnpm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_GOOGLE_CLIENT_ID
+        sync: false
+      - key: VITE_GOOGLE_CALENDAR_ID
+        value: primary
