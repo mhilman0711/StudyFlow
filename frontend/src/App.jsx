@@ -296,7 +296,7 @@ function StudyflowApp({ user }) {
         <button onClick={retryCloud}>Cuba lagi</button>
       </div>}
       {view === 'dashboard' && <Dashboard data={data} tasks={activeTasks} taskById={taskById} openTask={() => setModal({ type: 'task' })} changeView={setView} connectGoogle={connectGoogle} googleConnected={googleConnected} />}
-      {view === 'tasks' && <Tasks tasks={data.tasks} googleConnected={googleConnected} openTask={(task) => setModal({ type: 'task', task })} completeTask={completeTask} deleteTask={deleteTask} />}
+      {view === 'tasks' && <Tasks tasks={data.tasks} openTask={(task) => setModal({ type: 'task', task })} completeTask={completeTask} deleteTask={deleteTask} />}
       {view === 'planner' && <Planner data={data} onImport={importSchedule} onDeleteClass={deleteClass} onSaveClass={saveClass} onRetryClass={retryClass} />}
       {view === 'sessions' && <Sessions tasks={activeTasks} sessions={data.sessions} taskById={taskById} addSession={addSession} deleteSession={deleteSession} openManual={() => setModal({ type: 'session' })} />}
       {view === 'reports' && <MonthlyReport data={data} email={user.email} cloudStatus={cloudStatus} />}
@@ -465,13 +465,12 @@ function TaskDeadline({ task }) {
   </time>
 }
 
-function Tasks({ tasks, googleConnected, openTask, completeTask, deleteTask }) {
+function Tasks({ tasks, openTask, completeTask, deleteTask }) {
   const [filter, setFilter] = useState('all')
   const [sort, setSort] = useState('deadline')
   const visible = sortedTasks(tasks.filter((task) => filter === 'all' || task.status === filter), sort)
   return <section className="view">
     <PageTitle title="Tugasan" action={<button className="primary" onClick={() => openTask()}>＋ Tugasan baharu</button>} />
-    {!googleConnected && <div className="task-calendar-note"><b aria-hidden="true">G</b><strong>Sambungkan Google Calendar untuk menyegerakkan tarikh akhir dan peringatan.</strong></div>}
     <div className="filters"><div>{[['all', 'Semua'], ['active', 'Aktif'], ['completed', 'Selesai']].map(([id, label]) => <button aria-pressed={filter === id} className={filter === id ? 'active' : ''} key={id} onClick={() => setFilter(id)}>{label}</button>)}</div><select aria-label="Susun tugasan" value={sort} onChange={(e) => setSort(e.target.value)}><option value="deadline">Tarikh akhir terdekat</option><option value="priority">Keutamaan tertinggi</option></select></div>
     <div className="task-list">{visible.map((task) => <article className="task-card" key={task.id}>
       <span><strong>{task.title}</strong><small>{task.course} · Anggaran {task.estimatedHours} jam</small>
