@@ -17,6 +17,8 @@
     "@supabase/supabase-js": "^2.86.0",
     "@tesseract.js-data/eng": "^1.0.0",
     "@tesseract.js-data/msa": "^1.0.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

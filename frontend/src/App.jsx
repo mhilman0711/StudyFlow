@@ -1,4 +1,6 @@
 import LandingPage from './LandingPage'
+import MonthlyReport from './components/MonthlyReport'
+import { completionDate } from './lib/monthlyReport'
 import CalendarStatus from './components/CalendarStatus'
 import StudyflowLogo from './components/StudyflowLogo'
 import ScheduleImport from './components/ScheduleImport'
@@ -28,6 +30,7 @@ const initialData = {
 const nav = [
   ['dashboard', '◫', 'Halaman Utama'], ['tasks', '▤', 'Tugasan'],
   ['planner', '✳', 'Perancangan Jadual'], ['sessions', '◷', 'Sesi belajar'],
+  ['reports', '▥', 'Laporan'],
 ]
 const priorityText = { high: 'Tinggi', medium: 'Sederhana', low: 'Rendah' }
 const dayNames = ['Aha', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab']
@@ -141,6 +144,7 @@ function StudyflowApp({ user }) {
       const existing = current.tasks.find((item) => item.id === task.id)
       const savedTask = {
         ...existing, ...task,
+        completedAt: completionDate(task, existing),
         googleEventId: existing?.googleEventId || task.googleEventId,
         googleEventLink: existing?.googleEventLink || task.googleEventLink,
         reminderEventId: existing?.reminderEventId,
@@ -170,7 +174,7 @@ function StudyflowApp({ user }) {
   const completeTask = (id) => {
     setData((current) => {
       const tasks = current.tasks.map((task) => task.id === id && task.status === 'active' && !task.taskCalendarDeleteRequested ? {
-        ...task, status: 'completed',
+        ...task, status: 'completed', completedAt: new Date().toISOString(),
         taskCalendarSync: 'pending', taskSyncError: null,
       } : task)
       return {
@@ -226,7 +230,7 @@ function StudyflowApp({ user }) {
   }
   const syncAllCalendarSessions = async () => {
     const accepted = data.suggestions.filter((item) => item.status === 'accepted')
-    if (!accepted.length) { notify('Belum ada sesi diterima untuk disegerakkan.', true); return }
+    if (!accepted.length) { notify('Belum ada sesi diterima untuk dikemaskini.', true); return }
     setSyncing('all')
     try {
       await connectGoogleCalendar()
@@ -295,6 +299,7 @@ function StudyflowApp({ user }) {
       {view === 'tasks' && <Tasks tasks={data.tasks} googleConnected={googleConnected} openTask={(task) => setModal({ type: 'task', task })} completeTask={completeTask} deleteTask={deleteTask} />}
       {view === 'planner' && <Planner data={data} onImport={importSchedule} onDeleteClass={deleteClass} onSaveClass={saveClass} onRetryClass={retryClass} />}
       {view === 'sessions' && <Sessions tasks={activeTasks} sessions={data.sessions} taskById={taskById} addSession={addSession} deleteSession={deleteSession} openManual={() => setModal({ type: 'session' })} />}
+      {view === 'reports' && <MonthlyReport data={data} email={user.email} cloudStatus={cloudStatus} />}
     </main>
     {modal?.type === 'task' && <TaskModal task={modal.task} close={() => setModal(null)} save={saveTask} />}
     {modal?.type === 'availability' && <AvailabilityModal value={data.availability} close={() => setModal(null)} save={(availability) => { setData((current) => ({ ...current, availability, suggestions: rebuildSuggestions(current.tasks, availability, current.suggestions, { allowOverdue: Boolean(current.planner?.allowOverdue), classes: current.classSchedule || [] }) })); setModal(null); notify('Tetapan masa lapang disimpan.') }} />}

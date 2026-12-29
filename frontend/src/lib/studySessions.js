@@ -6,7 +6,7 @@ export function recordStudySession(data, record, { completeTask = false } = {}) 
     ? data.tasks.find((task) => task.id === record.taskId && task.status !== 'completed' && !task.taskCalendarDeleteRequested)
     : null
   const tasks = completedTask ? data.tasks.map((task) => task.id === completedTask.id ? {
-    ...task, status: 'completed', taskCalendarSync: 'pending', taskSyncError: null,
+    ...task, status: 'completed', completedAt: new Date().toISOString(), taskCalendarSync: 'pending', taskSyncError: null,
   } : task) : data.tasks
   return {
     ...data,

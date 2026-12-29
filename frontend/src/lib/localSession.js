@@ -36,7 +36,7 @@ export function writeCachedJson(key, value) {
   catch { return false }
 }
 
-const views = new Set(['dashboard', 'tasks', 'planner', 'sessions'])
+const views = new Set(['dashboard', 'tasks', 'planner', 'sessions', 'reports'])
 export function readCachedView(userId) {
   if (!userId) return 'dashboard'
   const view = readCachedJson(`studyflow-view:${userId}`, 'dashboard')
