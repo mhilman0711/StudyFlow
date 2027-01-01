@@ -1,0 +1,8 @@
+.site-frame{min-height:100vh;display:flex;flex-direction:column}
+.site-frame>div:not(.site-credit),.site-frame>main{flex:1}
+.site-credit{flex:none;padding:18px 24px;text-align:center;background:#fcf8ff;color:#756582;font:400 13px/1.6 'DM Sans',sans-serif;border-top:1px solid #ece3f3}
+.site-credit strong{color:#63458b;font-weight:700;letter-spacing:.04em}
+.site-frame:has(>.app-shell)>.site-credit{margin-left:224px;background:#fff}
+.site-frame>.auth-page,.site-frame>.app-shell{min-height:calc(100vh - 58px)}
+@media(max-width:1200px){.site-frame:has(>.app-shell)>.site-credit{margin-left:205px}}
+@media(max-width:700px){.site-frame:has(>.app-shell)>.site-credit{margin-left:65px}}

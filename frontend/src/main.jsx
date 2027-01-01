@@ -5,7 +5,8 @@ import './styles.css'
 import './sync.css'
 import './auth.css'
 import './dashboard.css'
+import './footer.css'
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode><App /></StrictMode>,
+  <StrictMode><div className="site-frame"><App /><footer className="site-credit">Powered by <strong>META</strong></footer></div></StrictMode>,
 )
